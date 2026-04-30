@@ -30,3 +30,18 @@ weather_data = {
     { temperature: 60, conditions: "Rainy", precipitation: 0.9 }
   ]
 }
+
+for key, value in weather_data
+  if key == :current
+    puts "Currently it is #{value[:temperature]} degrees and #{value[:conditions]}."
+    puts "Forecast for the next 7 days:"
+  else
+    for day in value
+      if day[:precipitation] > 0.5 && day[:conditions] != "Rainy"
+        puts "- #{day[:temperature]} degrees and #{day[:conditions]} with a #{(day[:precipitation] * 100).to_i}% chance of rain"
+      else
+        puts "- #{day[:temperature]} degrees and #{day[:conditions]}"
+      end
+    end
+  end
+end
